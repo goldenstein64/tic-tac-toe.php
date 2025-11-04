@@ -1,0 +1,17 @@
+{
+    "name": "goldenstein64/tic-tac-toe",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Goldenstein64\\TicTacToe\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "goldenstein64",
+            "email": "goldnstein64@gmail.com"
+        }
+    ],
+    "require": {}
+}
