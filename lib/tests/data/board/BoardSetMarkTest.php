@@ -7,10 +7,12 @@ require_once 'src/data/Mark.php';
 
 use InvalidArgumentException;
 use OutOfBoundsException;
-use TicTacToe\Data\Board;
-use TicTacToe\Data\Mark;
+
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+
+use TicTacToe\Data\Board;
+use TicTacToe\Data\Mark;
 
 final class BoardSetMarkTest extends TestCase {
     public function testThrowsOnOccupied() {

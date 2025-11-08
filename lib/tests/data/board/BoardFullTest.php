@@ -4,33 +4,25 @@ namespace TicTacToe\Tests\Board;
 
 require_once 'src/data/Board.php';
 
-use TicTacToe\Data\Board;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\TestWith;
+
+use TicTacToe\Data\Board;
 
 final class BoardFullTest extends TestCase {
-    private static $fullPatterns = [
-        "XXOOOXXXO",
-        "XXOOOXXOX",
-        "XXOOXXXOO",
-    ];
-
-    private static $nonFullPatterns = [
-        "XO,XO,XO,",
-        "XXXXXXXX,",
-        ",XXXXXXXX",
-        "X,,,,,,,,",
-        ",,,,,,,,X",
-    ];
-
-    public function testDetectsFull() {
-        foreach (self::$fullPatterns as $pattern) {
-            $this->assertTrue(Board::fromPattern($pattern)->full());
-        }
+    #[TestWith(["XXOOOXXXO"])]
+    #[TestWith(["XXOOOXXOX"])]
+    #[TestWith(["XXOOXXXOO"])]
+    public function testDetectsFull(string $pattern) {
+        $this->assertTrue(Board::fromPattern($pattern)->full());
     }
 
-    public function testDetectsNonFull() {
-        foreach (self::$nonFullPatterns as $pattern) {
-            $this->assertFalse(Board::fromPattern($pattern)->full());
-        }
+    #[TestWith(["XO,XO,XO,"])]
+    #[TestWith(["XXXXXXXX,"])]
+    #[TestWith([",XXXXXXXX"])]
+    #[TestWith(["X,,,,,,,,"])]
+    #[TestWith([",,,,,,,,X"])]
+    public function testDetectsNonFull(string $pattern) {
+        $this->assertFalse(Board::fromPattern($pattern)->full());
     }
 }

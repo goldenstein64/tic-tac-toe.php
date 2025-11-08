@@ -4,27 +4,23 @@ namespace TicTacToe\Tests\Board;
 
 require_once 'src/data/Board.php';
 
-use TicTacToe\Data\Board;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\TestWith;
+
+use TicTacToe\Data\Board;
 
 final class BoardCanMarkTest extends TestCase {
-    /** @var array<array{int, bool}> */
-    private static $cases = [
-        [0, false],
-        [1, false],
-        [2, true],
-        [3, false],
-        [4, false],
-        [5, true],
-        [6, false],
-        [7, false],
-        [8, true],
-    ];
-
-    public function testMatchesOnNull() {
-        foreach (self::$cases as [$pos, $expected]) {
-            $board = Board::fromPattern("XO,XO,XO,");
-            $this->assertEquals($expected, $board->canMark($pos));
-        }
+    #[TestWith([0, false])]
+    #[TestWith([1, false])]
+    #[TestWith([2, true])]
+    #[TestWith([3, false])]
+    #[TestWith([4, false])]
+    #[TestWith([5, true])]
+    #[TestWith([6, false])]
+    #[TestWith([7, false])]
+    #[TestWith([8, true])]
+    public function testMatchesOnNull(int $pos, bool $expected) {
+        $board = Board::fromPattern("XO,XO,XO,");
+        $this->assertEquals($expected, $board->canMark($pos));
     }
 }

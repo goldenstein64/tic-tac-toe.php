@@ -4,27 +4,23 @@ namespace TicTacToe\Tests\Board;
 
 require_once 'src/data/Board.php';
 
-use TicTacToe\Data\Board;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\TestWith;
+
+use TicTacToe\Data\Board;
 
 final class BoardEmptyTest extends TestCase {
-    /** @var array<string> */
-    private static $nonEmptyPatterns = [
-        "XO,XO,XO,",
-        "XXXXXXXX,",
-        ",XXXXXXXX",
-        "X,,,,,,,,",
-        ",,,,,,,,X",
-    ];
-
     public function testDetectsEmpty() {
         $this->assertTrue(new Board()->empty());
         $this->assertTrue(Board::fromPattern(',,,,,,,,,')->empty());
     }
 
-    public function testDetectsNonEmpty() {
-        foreach (self::$nonEmptyPatterns as $pattern) {
-            $this->assertFalse(Board::fromPattern($pattern)->empty());
-        }
+    #[TestWith(["XO,XO,XO,"])]
+    #[TestWith(["XXXXXXXX,"])]
+    #[TestWith([",XXXXXXXX"])]
+    #[TestWith(["X,,,,,,,,"])]
+    #[TestWith([",,,,,,,,X"])]
+    public function testDetectsNonEmpty(string $pattern) {
+        $this->assertFalse(Board::fromPattern($pattern)->empty());
     }
 }
