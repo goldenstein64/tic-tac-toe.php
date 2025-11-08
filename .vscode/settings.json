@@ -1,5 +1,8 @@
 {
     "[php]": {
-        "editor.codeLens": false
-    }
+        "editor.codeLens": false,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "DEVSENSE.phptools-vscode"
+    },
+    "php.format.codeStyle": "K&R",
 }
