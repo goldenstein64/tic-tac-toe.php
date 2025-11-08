@@ -56,10 +56,23 @@ class Board {
     }
 
     public function setMark(int $position, ?Mark $mark): void {
-        if (!$this->canMark($position) && $mark !== null) {
+        if ($position < 0 || $position >= BOARD_SIZE) {
+            throw new \OutOfBoundsException('This position is out of range!');
+        } elseif (!$this->canMark($position) && $mark !== null) {
             throw new \InvalidArgumentException('This space is already filled!');
+        } else {
+            $this->data[$position] = $mark;
         }
-        $this->data[$position] = $mark;
+    }
+
+    public function getMark(int $position): ?Mark {
+        if ($position < 0 || $position >= BOARD_SIZE) {
+            throw new \InvalidArgumentException('This is not a valid position!');
+        } else if (!array_key_exists($position, $this->data)) {
+            return null;
+        } else {
+            return $this->data[$position];
+        }
     }
 
     public function won(Mark $mark): bool {
