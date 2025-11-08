@@ -5,4 +5,5 @@
         "editor.defaultFormatter": "DEVSENSE.phptools-vscode"
     },
     "php.format.codeStyle": "K&R",
+    "php.inlayHints.parameters.enabled": false,
 }
