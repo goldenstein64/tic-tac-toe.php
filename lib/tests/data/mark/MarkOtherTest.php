@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace TicTacToe\Tests\Board;
+namespace TicTacToe\Tests\Mark;
 
 require_once 'src/data/Mark.php';
 
