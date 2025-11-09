@@ -40,17 +40,12 @@ class Human implements Player {
 
         $choice = intval($input, 10);
 
-        if ($choice === PHP_INT_MAX) {
-            $this->conn->print(new ERR_NotANumber($input));
+        if ($choice <= 0 || $choice > BOARD_SIZE) {
+            $this->conn->print(new ERR_OutOfRange($choice));
             return null;
         }
 
         $choice--;
-
-        if ($choice < 0 || $choice >= BOARD_SIZE) {
-            $this->conn->print(new ERR_OutOfRange($choice + 1));
-            return null;
-        }
 
         if (!$board->canMark($choice)) {
             $this->conn->print(new ERR_Occupied($choice + 1));
