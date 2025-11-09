@@ -7,10 +7,7 @@ use NumberFormatter;
 use TicTacToe\Data\Board;
 use TicTacToe\Data\Mark;
 use TicTacToe\Data\Message\Connection;
-use TicTacToe\Data\Message\ERR_NotANumber;
-use TicTacToe\Data\Message\ERR_Occupied;
-use TicTacToe\Data\Message\ERR_OutOfRange;
-use TicTacToe\Data\Message\MSG_PickMove;
+use TicTacToe\Data\Message;
 
 require_once 'src/data/Board.php';
 require_once 'src/data/Mark.php';
@@ -32,23 +29,23 @@ class Human implements Player {
 
 
     public function getMoveOnce(Board $board, Mark $mark): ?int {
-        $input = $this->conn->prompt(new MSG_PickMove($mark));
-        if (!preg_match('/^\d+$/', $input)) {
-            $this->conn->print(new ERR_NotANumber($input));
+        $input = $this->conn->prompt(new Message\MSG_PickMove($mark));
+        if (!preg_match(pattern: '/^\d+$/', subject: $input)) {
+            $this->conn->print(new Message\ERR_NotANumber($input));
             return null;
         }
 
-        $choice = intval($input, 10);
+        $choice = intval($input, base: 10);
 
         if ($choice <= 0 || $choice > BOARD_SIZE) {
-            $this->conn->print(new ERR_OutOfRange($choice));
+            $this->conn->print(new Message\ERR_OutOfRange($choice));
             return null;
         }
 
         $choice--;
 
         if (!$board->canMark($choice)) {
-            $this->conn->print(new ERR_Occupied($choice + 1));
+            $this->conn->print(new Message\ERR_Occupied($choice + 1));
             return null;
         }
 
