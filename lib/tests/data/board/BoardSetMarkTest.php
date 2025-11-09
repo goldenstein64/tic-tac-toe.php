@@ -21,15 +21,15 @@ final class BoardSetMarkTest extends TestCase {
         $board = Board::fromPattern(",,X,,,,,,");
 
         $this->expectException(InvalidArgumentException::class);
-        $board->setMark(2, Mark::O);
+        $board[2] = Mark::O;
     }
 
     public function testThrowsOnBadPosition() {
         $board = Board::fromPattern(",,,,,,,,,");
 
-        $board->setMark(0, Mark::X);
+        $board[0] = Mark::X;
         $this->expectException(OutOfBoundsException::class);
-        $board->setMark(-1, Mark::X);
+        $board[-1] = Mark::X;
     }
 
     public static function changesStateProvider() {
@@ -42,7 +42,7 @@ final class BoardSetMarkTest extends TestCase {
     public function testChangesState(int $pos) {
         $board = new Board();
         $this->assertTrue($board->canMark($pos));
-        $board->setMark($pos, Mark::X);
+        $board[$pos] = Mark::X;
         $this->assertFalse($board->canMark($pos));
     }
 }
