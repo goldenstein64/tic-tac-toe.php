@@ -6,6 +6,7 @@ use TicTacToe\Data\Board;
 use TicTacToe\Data\Mark;
 use Random\Randomizer;
 
+require_once 'src/player/Player.php';
 require_once 'src/data/Board.php';
 require_once 'src/data/Mark.php';
 
