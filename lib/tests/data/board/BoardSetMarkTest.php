@@ -8,12 +8,14 @@ require_once 'src/data/Mark.php';
 use InvalidArgumentException;
 use OutOfBoundsException;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 use TicTacToe\Data\Board;
 use TicTacToe\Data\Mark;
 
+#[CoversMethod(Board::class, 'setMark')]
 final class BoardSetMarkTest extends TestCase {
     public function testThrowsOnOccupied() {
         $board = Board::fromPattern(",,X,,,,,,");

@@ -4,10 +4,12 @@ namespace TicTacToe\Tests\Mark;
 
 require_once 'src/data/Mark.php';
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 use TicTacToe\Data\Mark;
 
+#[CoversMethod(Mark::class, 'other')]
 class MarkOtherTest extends TestCase {
     public function testWorks() {
         $this->assertEquals(Mark::O, Mark::X->other());

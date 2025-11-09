@@ -4,11 +4,13 @@ namespace TicTacToe\Tests\Board;
 
 require_once 'src/data/Board.php';
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
 use TicTacToe\Data\Board;
 
+#[CoversMethod(Board::class, 'canMark')]
 final class BoardCanMarkTest extends TestCase {
     #[TestWith([0, false])]
     #[TestWith([1, false])]

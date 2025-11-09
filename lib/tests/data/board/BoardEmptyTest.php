@@ -4,11 +4,13 @@ namespace TicTacToe\Tests\Board;
 
 require_once 'src/data/Board.php';
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
 use TicTacToe\Data\Board;
 
+#[CoversMethod(Board::class, 'empty')]
 final class BoardEmptyTest extends TestCase {
     public function testDetectsEmpty() {
         $this->assertTrue(new Board()->empty());
