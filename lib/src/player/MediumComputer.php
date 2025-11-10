@@ -97,7 +97,7 @@ class MediumComputer extends Computer {
                 }
 
                 if ($hasEmpty && $hasMark) {
-                    $trapCount += 1;
+                    $trapCount++;
                 }
             }
 
