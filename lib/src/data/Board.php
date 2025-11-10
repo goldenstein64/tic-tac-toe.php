@@ -70,16 +70,8 @@ class Board implements \ArrayAccess {
 
     public function __toString(): string {
         /** @var array<string> */
-        $result = [];
-        for ($i = 0; $i < BOARD_SIZE; $i++) {
-            $mark = $this->data[$i];
-            $result[] = match ($mark) {
-                Mark::X => "X",
-                Mark::O => "O",
-                null => strval($i + 1),
-            };
-        }
-        return implode("", $result);
+        $result = array_map(fn($mark) => $mark?->toString() ?? ',', $this->data);
+        return implode('', $result);
     }
 
     private static function assertOffsetExists(mixed $offset): void {
