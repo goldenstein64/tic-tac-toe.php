@@ -2,8 +2,6 @@
 
 namespace TicTacToe\Player;
 
-
-use NumberFormatter;
 use TicTacToe\Data\Board;
 use TicTacToe\Data\Mark;
 use TicTacToe\Data\Message\Connection;
@@ -16,15 +14,7 @@ require_once 'src/player/Player.php';
 
 
 class Human implements Player {
-    private NumberFormatter $parser;
-
     public function __construct(private Connection $conn) {
-        $this->parser = NumberFormatter::create('en_US', NumberFormatter::PATTERN_DECIMAL);
-    }
-
-    private function parse_int(string $input): ?int {
-        $result = $this->parser->parse($input, NumberFormatter::TYPE_INT32);
-        return $result === false || is_float($result) ? null : $result;
     }
 
 
