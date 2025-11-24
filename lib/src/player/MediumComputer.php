@@ -12,11 +12,11 @@ require_once 'src/data/Mark.php';
 
 class MediumComputer extends Computer {
     /** @var array<array{int, int}> */
-    private static array $WIN_PATTERN_MAP;
+    private static array $winPatternMap;
 
     private static function getWinPatternMap() {
-        if (!isset(self::$WIN_PATTERN_MAP)) {
-            self::$WIN_PATTERN_MAP = array_map(
+        if (!isset(self::$winPatternMap)) {
+            self::$winPatternMap = array_map(
                 function ($i) {
                     $result /** @var array<int> */ = [];
                     for ($j = 0; $j < count(WIN_PATTERNS); $j++) {
@@ -30,7 +30,7 @@ class MediumComputer extends Computer {
                 range(0, BOARD_SIZE),
             );
         }
-        return self::$WIN_PATTERN_MAP;
+        return self::$winPatternMap;
     }
 
     public function __construct(Randomizer $rng) {
@@ -56,7 +56,7 @@ class MediumComputer extends Computer {
             }
 
             if ($markCount === 2 && $emptyIndex !== null) {
-                $result[] = $i;
+                $result[] = $emptyIndex;
             }
         }
         return count($result) > 0 ? $result : null;
