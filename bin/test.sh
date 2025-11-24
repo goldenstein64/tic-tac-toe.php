@@ -1,0 +1,1 @@
+php -c php.ini vendor/phpunit/phpunit/phpunit --display-warnings $@;
